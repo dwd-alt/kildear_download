@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kildear — новая социальная сеть | Скачать приложение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            background: #0a0a0f;
+            background-image: radial-gradient(circle at 25% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+            color: #ededee;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Кастомный скролл темная тема */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #13111f;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c3b6e;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a78bfa;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.3); }
+            70% { box-shadow: 0 0 0 12px rgba(139, 92, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* Hero секция — текст сверху, фото снизу */
+        .hero {
+            padding: 50px 0 30px 0;
+            position: relative;
+        }
+
+        .hero-top {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 48px auto;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.18);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #c4b5fd;
+            margin-bottom: 24px;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0eefb, #c4b5fd, #a78bfa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-short {
+            font-size: 1.45rem;
+            font-weight: 500;
+            color: #cdd9ff;
+            margin-bottom: 20px;
+            border-left: 4px solid #8b5cf6;
+            padding-left: 24px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: #b0bad5;
+            margin: 24px auto 32px auto;
+            max-width: 85%;
+            line-height: 1.55;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-android {
+            background: #12121a;
+            color: white;
+            box-shadow: 0 15px 25px -12px rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid #2d2d42;
+        }
+
+        .btn-android:hover {
+            background: #1e1a2f;
+            transform: translateY(-5px) scale(1.02);
+            border-color: #8b5cf6;
+            box-shadow: 0 22px 30px -12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-pc {
+            background: rgba(18, 18, 26, 0.8);
+            color: #e2e8f0;
+            border: 1px solid #2d2d42;
+        }
+
+        .btn-pc:hover {
+            background: #23203a;
+            transform: translateY(-5px);
+            border-color: #a78bfa;
+            box-shadow: 0 22px 30px -12px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Блок с увеличенными фото — снизу (16:9) */
+        .gallery-section {
+            margin-top: 20px;
+            margin-bottom: 40px;
+            animation: fadeInScale 0.7s ease-out 0.1s backwards;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #b9c7ff;
+            margin-bottom: 32px;
+            letter-spacing: -0.2px;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            align-items: center;
+        }
+
+        /* Карточка для аватарки + фото вместе, но сделаем аватар отдельно? по заданию аватарка 1av.png — покажем её крупнее */
+        .avatar-big-card {
+            background: #111116;
+            border-radius: 40px;
+            padding: 20px 20px;
+            text-align: center;
+            border: 1px solid #2a2542;
+            transition: all 0.3s ease;
+            box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.5);
+            width: 240px;
+        }
+
+        .avatar-big-card:hover {
+            transform: translateY(-8px);
+            border-color: #7c65c1;
+            box-shadow: 0 28px 38px -14px rgba(139, 92, 246, 0.3);
+        }
+
+        .avatar-large {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 12px auto;
+            border: 2px solid #5b489e;
+        }
+
+        .avatar-label {
+            font-weight: 500;
+            color: #b9adf0;
+            margin-top: 10px;
+        }
+
+        /* Карточки для 16:9 фото увеличенные */
+        .photo-card {
+            background: #111116;
+            border-radius: 32px;
+            padding: 14px;
+            box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+            border: 1px solid #262231;
+            width: 340px;
+            transition: transform 0.25s, box-shadow 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            border-color: #8b5cf6;
+            box-shadow: 0 30px 40px -16px rgba(139, 92, 246, 0.4);
+        }
+
+        .photo-169 {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            background: #1a1825;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #949bc9;
+            font-weight: 500;
+        }
+
+        /* Остальные секции */
+        .section {
+            padding: 70px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.12);
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 52px;
+            background: linear-gradient(120deg, #e2e8ff, #c4b5fd, #a78bfa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: rgba(16, 16, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 30px 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: #181824;
+            border-color: #7c65c1;
+        }
+
+        .feature-emoji {
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #f0eefb;
+        }
+
+        .feature-card p {
+            color: #b1bbd4;
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: #101016;
+            border-radius: 80px;
+            padding: 16px 36px;
+            min-width: 150px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #2c2742;
+            transition: 0.2s;
+        }
+
+        .stat-item:hover {
+            border-color: #8b5cf6;
+            transform: scale(1.02);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #c4b5fd;
+        }
+
+        .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 32px;
+        }
+
+        .why-badge {
+            background: #12121c;
+            backdrop-filter: blur(4px);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 500;
+            color: #dbd9ff;
+            border: 1px solid #2a2640;
+            transition: all 0.2s;
+        }
+
+        .why-badge:hover {
+            background: #261f44;
+            border-color: #9f7aea;
+            transform: scale(1.03);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 45px 0 55px;
+            color: #7e8aa8;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero-short {
+                font-size: 1.2rem;
+                padding-left: 18px;
+            }
+            .hero-desc {
+                max-width: 100%;
+            }
+            .photo-card {
+                width: 280px;
+            }
+            .gallery-grid {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .photo-card {
+                width: 260px;
+            }
+            .avatar-big-card {
+                width: 200px;
+            }
+            .avatar-large {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+            .stats-row {
+                gap: 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .fade-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.7s ease;
+        }
+
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-glow-pulse {
+            animation: glowPulse 2.2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <div class="hero-top">
+            <div class="hero-badge">✦ Kildear — твоя экосистема общения ✦</div>
+            <h1>Kildear</h1>
+            <div class="hero-short">Kildear — соцсеть с мессенджером, группами, каналами и расширенными профилями.</div>
+            <div class="hero-desc">
+                Kildear — современная социальная сеть, где можно общаться, создавать сообщества, публиковать контент и находить новых друзей.
+                В одном приложении объединены соцсеть, мессенджер, группы и каналы. Делитесь моментами, общайтесь без границ и создавайте пространство для общения.
+            </div>
+            <div class="download-buttons">
+                <a href="kildear.apk" class="btn btn-android btn-glow-pulse" download>📱 Скачать для Android (.apk)</a>
+                <a href="kildear.exe" class="btn btn-pc" download>💻 Скачать для ПК (.exe)</a>
+            </div>
+        </div>
+
+        <!-- ФОТОГРАФИИ СНИЗУ: увеличенные, 16:9 + аватарка -->
+        <div class="gallery-section">
+            <div class="gallery-title">✨ Визуальный стиль Kildear ✨</div>
+            <div class="gallery-grid">
+                <!-- Аватарка 1av.png увеличенная -->
+                <div class="avatar-big-card">
+                    <img src="1av.png" alt="Аватар Kildear" class="avatar-large" onerror="this.src='https://placehold.co/140x140?text=1av.png&bg=1a1625&color=c4b5fd'">
+                    <div class="avatar-label">Основной аватар</div>
+                </div>
+                <!-- Фото 1.png 16:9 УВЕЛИЧЕННОЕ -->
+                <div class="photo-card">
+                    <img src="1.png" alt="Kildear интерфейс" class="photo-169" onerror="this.src='https://placehold.co/600x338?text=1.png+16:9&bg=13101f&color=b99eff'">
+                    <div class="photo-caption">🎨 Лента и профиль</div>
+                </div>
+                <!-- Фото 2.png 16:9 УВЕЛИЧЕННОЕ -->
+                <div class="photo-card">
+                    <img src="2.png" alt="Kildear чаты и группы" class="photo-169" onerror="this.src='https://placehold.co/600x338?text=2.png+16:9&bg=13101f&color=b99eff'">
+                    <div class="photo-caption">💬 Мессенджер + сообщества</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Возможности -->
+    <div class="section fade-section">
+        <h2 class="section-title">⚡ Все возможности Kildear</h2>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-emoji">💬</div><h3>Личные сообщения</h3><p>Удобный мессенджер, стикеры, голосовые и быстрые реакции.</p></div>
+            <div class="feature-card"><div class="feature-emoji">👥</div><h3>Группы по интересам</h3><p>Объединяйтесь, обсуждайте, проводите встречи и стримы.</p></div>
+            <div class="feature-card"><div class="feature-emoji">📢</div><h3>Каналы и контент</h3><p>Публикуйте новости, обзоры, вовлекайте тысячи подписчиков.</p></div>
+            <div class="feature-card"><div class="feature-emoji">📸</div><h3>Лента публикаций</h3><p>Фотографии, видео, истории — ваш контент в центре внимания.</p></div>
+            <div class="feature-card"><div class="feature-emoji">🔍</div><h3>Поиск и знакомства</h3><p>Новые друзья, единомышленники, сообщества по всему миру.</p></div>
+            <div class="feature-card"><div class="feature-emoji">🎨</div><h3>Расширенные профили</h3><p>До 10 фото, информация, обложка и индивидуальный дизайн.</p></div>
+        </div>
+    </div>
+
+    <!-- Профили, группы, каналы фото-лимиты -->
+    <div class="section fade-section">
+        <h2 class="section-title">🖼️ Пространство для творчества</h2>
+        <div class="stats-row">
+            <div class="stat-item"><span class="stat-number">📸 10</span><br>фото в профиле</div>
+            <div class="stat-item"><span class="stat-number">👥 8</span><br>фото в группах</div>
+            <div class="stat-item"><span class="stat-number">📡 6</span><br>фото в каналах</div>
+        </div>
+        <div style="text-align: center; margin-top: 20px; font-size: 1rem; color: #b6adcf;">Фотографии 16:9, панорамы и квадратные — любое соотношение идеально вписывается.</div>
+    </div>
+
+    <!-- Преимущества -->
+    <div class="section fade-section">
+        <h2 class="section-title">🔥 Почему Kildear?</h2>
+        <div class="why-grid">
+            <div class="why-badge">✓ Соцсеть + мессенджер 2в1</div>
+            <div class="why-badge">✓ Быстрая и плавная работа</div>
+            <div class="why-badge">✓ Группы и каналы для любой аудитории</div>
+            <div class="why-badge">✓ Делитесь фото и публикациями</div>
+            <div class="why-badge">✓ Новые знакомства и общение 24/7</div>
+            <div class="why-badge">✓ Постоянные обновления и фичи</div>
+        </div>
+        <div style="margin-top: 52px; background: linear-gradient(105deg, #0e0c18, #13101f); border-radius: 48px; padding: 38px 28px; text-align: center; border: 1px solid #2a2542;">
+            <p style="font-size: 1.25rem; font-weight: 500; color: #e9e2ff;">Создавайте сообщества, общайтесь с друзьями, делитесь контентом и находите интересных людей вместе с Kildear.</p>
+            <p style="margin-top: 20px; color: #b6a9e5;">✨ Kildear — социальная сеть для общения, публикаций и новых возможностей. ✨</p>
+        </div>
+    </div>
+
+    <!-- Второй CTA -->
+    <div class="section fade-section" style="border-bottom: none; text-align: center; padding-top: 20px;">
+        <h2 class="section-title" style="margin-bottom: 28px;">🚀 Присоединяйся к нам</h2>
+        <div class="download-buttons" style="justify-content: center;">
+            <a href="kildear.apk" class="btn btn-android" download>📱 Android (APK)</a>
+            <a href="kildear.exe" class="btn btn-pc" download>💻 ПК (EXE)</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.9rem; color: #848bb5;">Kildear доступен на Android 8+ и Windows 10/11. Социальная сеть твоего будущего.</p>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="container">
+        <p>© 2026 Kildear — новая эра общения. Соцсеть, мессенджер, группы и каналы в одном месте.</p>
+        <p style="margin-top: 10px;">kildear.app | Будь на связи без ограничений</p>
+    </div>
+</div>
+
+<script>
+    // Плавное появление секций при скролле
+    const fadeElements = document.querySelectorAll('.fade-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // fallback для картинок (если отсутствуют локально, показываем заглушки с соотношением 16:9)
+    const fixImage = (img, fallbackSrc) => {
+        if (img.complete && img.naturalWidth === 0) {
+            img.src = fallbackSrc;
+        } else {
+            img.onerror = () => { img.src = fallbackSrc; };
+        }
+    };
+
+    const avatarImg = document.querySelector('.avatar-large');
+    if (avatarImg) fixImage(avatarImg, 'https://placehold.co/140x140?text=1av.png&bg=1a1625&color=c4b5fd');
+
+    const photo1 = document.querySelectorAll('.photo-169')[0];
+    const photo2 = document.querySelectorAll('.photo-169')[1];
+    if (photo1) fixImage(photo1, 'https://placehold.co/600x338?text=1.png+16:9&bg=13101f&color=c4b5fd');
+    if (photo2) fixImage(photo2, 'https://placehold.co/600x338?text=2.png+16:9&bg=13101f&color=c4b5fd');
+
+    // гарантируем для всех картинок 16:9 стиль
+    const style = document.createElement('style');
+    style.textContent = `.photo-169 { aspect-ratio: 16 / 9; object-fit: cover; }`;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
